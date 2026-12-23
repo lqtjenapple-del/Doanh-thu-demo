@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý doanh số</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    h2 {
+      color: #1266a5;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 10px 0 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #1266a5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf4ff;
+      border-radius: 10px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>QUẢN LÝ DOANH SỐ</h2>
+
+    <label>Target (VNĐ)</label>
+    <input id="target" type="number"
+      placeholder="Nhập Target">
+
+    <label>Doanh số thực đạt (VNĐ)</label>
+    <input id="sales" type="number"
+      placeholder="Nhập doanh số">
+
+    <button onclick="calculate()">
+      TÍNH DOANH SỐ
+    </button>
+
+    <div class="result" id="result">
+      Kết quả sẽ hiển thị tại đây.
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const target = Number(
+        document.getElementById("target").value
+      );
+
+      const sales = Number(
+        document.getElementById("sales").value
+      );
+
+      if (target <= 0) {
+        alert("Vui lòng nhập Target lớn hơn 0");
+        return;
+      }
+
+      const percent = sales / target * 100;
+      const missing = target - sales;
+
+      document.getElementById("result").innerHTML =
+        "<b>KẾT QUẢ BÁO CÁO</b><br>" +
+        "Target: " + target.toLocaleString("vi-VN") + " VNĐ<br>" +
+        "Thực đạt: " + sales.toLocaleString("vi-VN") + " VNĐ<br>" +
+        "Hoàn thành: " + percent.toFixed(2) + "%<br>" +
+        "Còn thiếu: " + missing.toLocaleString("vi-VN") + " VNĐ";
+    }
+  </script>
+
+</body>
+</html>
